@@ -86,19 +86,27 @@ export interface DesktopReleaseConfig {
   sourceRepoUrl: string | null;
 }
 
+const DEFAULT_DESKTOP_DOWNLOAD_URL =
+  "https://github.com/nguyenhominhquan0502-gif/khkt/releases/download/v0.9.0-beta/ArtemiaBioIndicator_Setup.exe";
+const DEFAULT_DESKTOP_VERSION = "0.9.0-beta";
+const DEFAULT_SOURCE_REPO_URL = "https://github.com/nguyenhominhquan0502-gif/khkt";
+
 export function getDesktopReleaseConfig(): DesktopReleaseConfig {
-  const rawUrl = process.env.NEXT_PUBLIC_DESKTOP_DOWNLOAD_URL?.trim() || "";
+  const rawUrl =
+    process.env.NEXT_PUBLIC_DESKTOP_DOWNLOAD_URL?.trim() ||
+    DEFAULT_DESKTOP_DOWNLOAD_URL;
   const isValidUrl =
     rawUrl.startsWith("https://") || rawUrl.startsWith("http://");
 
-  const rawRepo = process.env.NEXT_PUBLIC_SOURCE_REPO_URL?.trim() || "";
+  const rawRepo =
+    process.env.NEXT_PUBLIC_SOURCE_REPO_URL?.trim() || DEFAULT_SOURCE_REPO_URL;
   const isValidRepo =
     rawRepo.startsWith("https://") || rawRepo.startsWith("http://");
 
   return {
     downloadUrl: isValidUrl ? rawUrl : null,
     versionLabel:
-      process.env.NEXT_PUBLIC_DESKTOP_VERSION?.trim() || "1.0.0 Beta",
+      process.env.NEXT_PUBLIC_DESKTOP_VERSION?.trim() || DEFAULT_DESKTOP_VERSION,
     sourceRepoUrl: isValidRepo ? rawRepo : null,
   };
 }
