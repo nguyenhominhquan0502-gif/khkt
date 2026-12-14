@@ -10,7 +10,7 @@ import { getDesktopReleaseConfig } from "@/lib/limits";
 export const metadata: Metadata = {
   title: "Tải Desktop App",
   description:
-    "Tải và cài đặt phiên bản đầy đủ Artemia Bio-Indicator Desktop App (Windows 10/11, Python/PySide6) với 12 màn hình khoa học.",
+    "Tải và cài đặt phiên bản đầy đủ Artemia Bio-Indicator Desktop App (Windows 10/11 64-bit, bộ cài đặt độc lập không cần Python) với 12 phân hệ khoa học.",
 };
 
 export default function DownloadPage() {
@@ -90,7 +90,10 @@ export default function DownloadPage() {
             )}
 
             <p className="mt-4 font-mono text-[11px] text-stone-500">
-              Windows 10/11 (64-bit) · Python 3.12–3.14 · 36/36 Automated Tests PASS
+              Windows 10/11 (64-bit) · Bộ cài độc lập (~114 MB, không cần Python) · 49/49 Tests PASS
+            </p>
+            <p className="mt-1.5 break-all font-mono text-[10px] text-stone-400">
+              SHA-256: f501ce95564a0a4fbee0cae14addecf5077e7ad00b6cb30946692adea4b6eb75
             </p>
           </div>
         </div>
@@ -148,7 +151,7 @@ export default function DownloadPage() {
           <p className="text-xs font-semibold text-teal-800">Môi trường vận hành</p>
           <h2 className="mt-1.5 text-lg font-bold text-stone-950">Yêu cầu hệ thống</h2>
           <p className="mt-1 text-xs text-stone-500">
-            Theo tài liệu cài đặt chính thức (INSTALLATION_GUIDE.md)
+            Áp dụng cho gói cài đặt độc lập ArtemiaBioIndicator_Setup.exe
           </p>
 
           <dl className="mt-6 divide-y divide-stone-200 border-y border-stone-200 text-xs">
@@ -164,50 +167,65 @@ export default function DownloadPage() {
               </dd>
             </div>
             <div className="py-3">
-              <dt className="font-semibold text-stone-950">Ổ cứng &amp; Python</dt>
+              <dt className="font-semibold text-stone-950">Ổ cứng &amp; Môi trường chạy</dt>
               <dd className="mt-1 text-stone-600">
-                Trống tối thiểu 2 GB · Python 3.10 – 3.14 (64-bit, khuyến nghị 3.12+)
+                Trống tối thiểu 1 GB (sau cài đặt ~470 MB) · Đã đóng gói trọn bộ runtime, không
+                cần cài đặt Python
+              </dd>
+            </div>
+            <div className="py-3">
+              <dt className="font-semibold text-stone-950">Lưu trữ dữ liệu người dùng</dt>
+              <dd className="mt-1 text-stone-600">
+                CSDL SQLite, cấu hình và báo cáo được lưu riêng tại{" "}
+                <code className="font-mono text-stone-800">
+                  %LOCALAPPDATA%\ArtemiaBioIndicator\
+                </code>{" "}
+                và được bảo toàn khi nâng cấp hoặc gỡ cài đặt
               </dd>
             </div>
           </dl>
         </div>
 
         <div className="lg:col-span-7">
-          <p className="text-xs font-semibold text-teal-800">Cài đặt từ mã nguồn</p>
+          <p className="text-xs font-semibold text-teal-800">Bộ cài đặt Windows Installer</p>
           <h2 className="mt-1.5 text-lg font-bold text-stone-950">
             Hướng dẫn cài đặt &amp; khởi chạy trên máy tính
           </h2>
 
           <ol className="mt-5 space-y-5 text-xs text-stone-700">
-            <li>
+            <li className="border-b border-stone-200 pb-4">
               <p className="font-semibold text-stone-950">
-                1. Tạo môi trường ảo tại thư mục dự án Desktop
+                1. Tải bộ cài đặt chính thức (Windows 64-bit)
               </p>
-              <pre className="mt-2 overflow-x-auto rounded-md bg-stone-950 p-3.5 font-mono text-xs text-stone-100">
-{`py -m venv .venv
-.\\.venv\\Scripts\\Activate.ps1`}
-              </pre>
+              <p className="mt-1.5 leading-relaxed text-stone-600">
+                Nhấn nút <strong>Tải Desktop App ({release.versionLabel})</strong> ở phía trên để
+                tải tệp{" "}
+                <code className="font-mono text-stone-900">ArtemiaBioIndicator_Setup.exe</code>{" "}
+                (~114 MB). Bạn có thể đối chiếu mã SHA-256 hiển thị trên thẻ tải về để xác minh
+                toàn vẹn tệp.
+              </p>
+            </li>
+            <li className="border-b border-stone-200 pb-4">
+              <p className="font-semibold text-stone-950">
+                2. Chạy trình hướng dẫn cài đặt
+              </p>
+              <p className="mt-1.5 leading-relaxed text-stone-600">
+                Nhấp đúp tệp{" "}
+                <code className="font-mono text-stone-900">ArtemiaBioIndicator_Setup.exe</code>,
+                chọn thư mục cài đặt và tích tùy chọn tạo biểu tượng trên Desktop nếu muốn. Nếu
+                Windows SmartScreen hiển thị cảnh báo ứng dụng mới, chọn{" "}
+                <strong>More info → Run anyway</strong> để tiếp tục cài đặt.
+              </p>
             </li>
             <li>
               <p className="font-semibold text-stone-950">
-                2. Cài đặt thư viện phụ thuộc (OpenCV, PySide6, SciPy, Pandas, ReportLab)
+                3. Mở phần mềm &amp; bắt đầu phân tích ngoại tuyến
               </p>
-              <pre className="mt-2 overflow-x-auto rounded-md bg-stone-950 p-3.5 font-mono text-xs text-stone-100">
-{`pip install -r requirements.txt`}
-              </pre>
-            </li>
-            <li>
-              <p className="font-semibold text-stone-950">
-                3. Kiểm thử tự động (36/36 tests) &amp; Khởi chạy ứng dụng
-              </p>
-              <pre className="mt-2 overflow-x-auto rounded-md bg-stone-950 p-3.5 font-mono text-xs text-stone-100">
-{`py -m pytest -v
-py main.py`}
-              </pre>
-              <p className="mt-2 text-stone-500">
-                Hoặc nhấp đúp <code className="font-mono text-stone-800">run.bat</code> /{" "}
-                <code className="font-mono text-stone-800">run_artemia.bat</code> để tự động kiểm
-                tra thư viện và mở giao diện Desktop.
+              <p className="mt-1.5 leading-relaxed text-stone-600">
+                Khởi chạy <strong>Artemia Bio-Indicator</strong> từ màn hình Desktop hoặc Start
+                Menu. Phần mềm chạy hoàn toàn độc lập không cần kết nối Internet hay cài thêm thư
+                viện bên ngoài; khi cần gỡ cài đặt, sử dụng trình gỡ chuẩn trong{" "}
+                <strong>Settings → Apps</strong> mà không làm mất dữ liệu thí nghiệm đã lưu.
               </p>
             </li>
           </ol>
