@@ -89,18 +89,6 @@ export default function DownloadPage() {
               </div>
             )}
 
-            {release.sourceRepoUrl && (
-              <a
-                href={release.sourceRepoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 flex w-full items-center justify-center gap-2 rounded-md border border-stone-300 px-4 py-2 text-xs font-medium text-stone-900 hover:bg-stone-100"
-              >
-                Xem kho mã nguồn chính thức
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
-            )}
-
             <p className="mt-4 font-mono text-[11px] text-stone-500">
               Windows 10/11 (64-bit) · Python 3.12–3.14 · 36/36 Automated Tests PASS
             </p>
